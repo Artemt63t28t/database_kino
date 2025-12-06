@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить фильм</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px; }
+        form { background: #f9f9f9; padding: 20px; border-radius: 5px; }
+        input, select { width: 100%; padding: 8px; margin: 5px 0 15px; }
+        button { background: #4CAF50; color: white; padding: 10px 20px; border: none; }
+    </style>
+</head>
+<body>
+    <h1>Добавить новый фильм</h1>
+    
+    <form method="POST">
+        <label>Название фильма:</label>
+        <input type="text" name="name" required>
+        
+        <label>Тип:</label>
+        <select name="type" required>
+            <option value="фильм">Фильм</option>
+            <option value="сериал">Сериал</option>
+        </select>
+        
+        <label>Жанр:</label>
+        <input type="text" name="genre" required>
+        
+        <label>Страна производства:</label>
+        <input type="text" name="country" required>
+        
+        <label>Год выпуска:</label>
+        <input type="number" name="year" min="1900" max="2025" required>
+        
+        <button type="submit">Сохранить</button>
+        <a href="/" style="margin-left: 20px;">Отмена</a>
+    </form>
+</body>
+</html>

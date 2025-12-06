@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать фильм</title>
+    <style>
+        body { font-family: Arial; max-width: 600px; margin: 0 auto; padding: 20px; }
+        form { background: #f9f9f9; padding: 20px; border-radius: 5px; }
+        input, select { 
+            width: 100%; 
+            padding: 8px; 
+            margin: 5px 0 15px; 
+            box-sizing: border-box;
+        }
+        button { 
+            background: #2196F3; 
+            color: white; 
+            padding: 10px 20px; 
+            border: none; 
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        .btn-cancel { 
+            background: #757575; 
+            margin-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Редактировать фильм</h1>
+    
+    <form method="POST">
+        <label>Название фильма:</label>
+        <input type="text" name="name" value="{{ film.name_kino }}" required>
+        
+        <label>Тип:</label>
+        <select name="type" required>
+            <option value="фильм" {% if film.type == 'фильм' %}selected{% endif %}>Фильм</option>
+            <option value="сериал" {% if film.type == 'сериал' %}selected{% endif %}>Сериал</option>
+        </select>
+        
+        <label>Жанр:</label>
+        <input type="text" name="genre" value="{{ film.genre }}" required>
+        
+        <label>Страна производства:</label>
+        <input type="text" name="country" value="{{ film.country_of_production }}" required>
+        
+        <label>Год выпуска:</label>
+        <input type="number" name="year" value="{{ film.year_of_release }}" min="1900" max="2025" required>
+        
+        <button type="submit">Сохранить изменения</button>
+        <a href="/" class="btn-cancel" style="padding: 10px 20px; text-decoration: none;">Отмена</a>
+    </form>
+</body>
+</html>

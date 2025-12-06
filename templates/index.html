@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>База данных фильмов</title>
+    <style>
+        body { font-family: Arial; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { 
+            display: inline-block; 
+            padding: 5px 10px; 
+            margin: 2px;
+            text-decoration: none; 
+            background: #4CAF50; 
+            color: white;
+            border-radius: 3px;
+        }
+        .btn-edit { background: #2196F3; }
+        .btn-delete { background: #f44336; }
+        .btn-add { 
+            background: #4CAF50; 
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>База данных фильмов</h1>
+    
+    <a href="/add" class="btn btn-add">+ Добавить новый фильм</a>
+    
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Название</th>
+            <th>Тип</th>
+            <th>Жанр</th>
+            <th>Страна</th>
+            <th>Год</th>
+            <th>Действия</th>
+        </tr>
+        {% for film in films %}
+        <tr>
+            <td>{{ film.id_kino }}</td>
+            <td>{{ film.name_kino }}</td>
+            <td>{{ film.type }}</td>
+            <td>{{ film.genre }}</td>
+            <td>{{ film.country_of_production }}</td>
+            <td>{{ film.year_of_release }}</td>
+            <td>
+                <a href="/edit/{{ film.id_kino }}" class="btn btn-edit">Редактировать</a>
+                <a href="/delete/{{ film.id_kino }}" class="btn btn-delete" 
+                   onclick="return confirm('Удалить фильм?')">Удалить</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    
+    <p style="margin-top: 30px; color: #666;">
+        Всего фильмов: {{ films|length }}<br>
+        Все CRUD операции реализованы<br>
+        Защита от SQL-инъекций (параметризованные запросы)<br>
+        Графический веб-интерфейс
+    </p>
+</body>
+</html>
